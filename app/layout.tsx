@@ -2,10 +2,13 @@
  * Layout raíz del sitio.
  *
  * Envuelve todas las rutas con el idioma, las tipografías, los metadatos
- * compartidos, el encabezado, el pie y el acceso fijo a WhatsApp.
+ * compartidos, el encabezado, el pie, el acceso fijo a WhatsApp
+ * y las mediciones de Vercel.
  */
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Lora } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { PhysicianJsonLd } from "@/components/physician-json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -61,7 +64,7 @@ export const viewport: Viewport = {
   themeColor: "#163F49",
 };
 
-/** Arma la estructura común: salto al contenido, encabezado, página, pie y WhatsApp. */
+/** Arma la estructura común: salto al contenido, encabezado, página, pie, WhatsApp y mediciones. */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es-AR" className={`${lora.variable} ${dmSans.variable} h-full`}>
@@ -85,6 +88,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <WhatsappLink />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

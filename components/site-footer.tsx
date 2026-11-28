@@ -11,7 +11,7 @@ import { footerNav, site } from "@/content/site";
 export function SiteFooter() {
   return (
     <footer data-testid="site-footer" className="bg-petroleum text-paper">
-      <div className="mx-auto max-w-6xl px-5 py-10">
+      <div className="mx-auto max-w-6xl px-5 pt-10 pb-5 md:pb-24">
         <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div>
             <p className="font-serif text-xl">{site.name}</p>
@@ -38,9 +38,23 @@ export function SiteFooter() {
           </p>
           <p>{site.placeLine}</p>
         </div>
-        <p className="mt-4 text-sm">
-          © {site.name} · {site.city}
-        </p>
+        {/* En el celular el crédito baja hasta el borde inferior. Desde md queda a la derecha. */}
+        <div className="mt-4 flex flex-col text-sm md:flex-row md:items-baseline md:justify-between">
+          <p>
+            © {site.name} · {site.city}
+          </p>
+          <p className="mt-14 text-xs text-paper/80 md:mt-0">
+            Powered by{" "}
+            <a
+              href="https://arcgabrielacosta.com"
+              className="underline decoration-paper/40 underline-offset-2 transition-colors hover:text-copper"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              ArcGabriel
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
