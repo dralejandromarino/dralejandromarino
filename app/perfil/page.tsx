@@ -5,17 +5,18 @@
  * con matrícula, áreas de práctica y títulos. El título médico y la función
  * de auditor se muestran por separado.
  */
-import type { Metadata } from "next";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { profile, site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Perfil profesional",
   description:
     "Dr. Daniel Alejandro Marino, matrícula provincial N.º 94.131. Médico especialista en cirugía general, medicina legal y medicina laboral. Auditor de servicios de salud.",
-};
+  path: "/perfil",
+});
 
 /** Presenta al profesional y su ficha de credenciales. */
 export default function PerfilPage() {
