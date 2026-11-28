@@ -6,10 +6,12 @@
  */
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Lora } from "next/font/google";
+import { PhysicianJsonLd } from "@/components/physician-json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WhatsappLink } from "@/components/whatsapp-link";
 import { site } from "@/content/site";
+import { openGraphShared } from "@/lib/seo";
 import "./globals.css";
 
 /** Familia de los títulos. Queda disponible como la variable CSS `--font-lora`. */
@@ -26,18 +28,32 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+/** Título de la portada. Las demás rutas usan la plantilla y agregan su propio texto. */
+const homeTitle = `${site.name} | ${site.offerTitle}`;
+
+/** Descripción de la portada. La tarjeta al compartir repite este mismo texto. */
+const homeDescription =
+  "Consultoría legal e informes médicos para estudios jurídicos, compañías de seguros, empresas y particulares. Mar del Plata.";
+
 /**
  * Título y descripción que heredan las páginas.
  * El template agrega el nombre del doctor al título propio de cada ruta.
+ * La canónica y Open Graph de la portada viven acá; cada ruta interna los reemplaza.
  */
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | ${site.offerTitle}`,
+    default: homeTitle,
     template: `%s | ${site.name}`,
   },
-  description:
-    "Consultoría legal e informes médicos para estudios jurídicos, compañías de seguros, empresas y particulares. Mar del Plata.",
+  description: homeDescription,
+  alternates: { canonical: "/" },
+  openGraph: {
+    ...openGraphShared,
+    title: { absolute: homeTitle },
+    description: homeDescription,
+    url: "/",
+  },
 };
 
 /** Color de la interfaz del navegador en dispositivos móviles. */
@@ -50,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es-AR" className={`${lora.variable} ${dmSans.variable} h-full`}>
       <body className="flex min-h-full flex-col font-sans antialiased">
+        <PhysicianJsonLd />
         {/* Sin JavaScript, el texto que aparece al hacer scroll queda visible. */}
         <noscript>
           <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>

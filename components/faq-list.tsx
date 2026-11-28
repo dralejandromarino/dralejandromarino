@@ -15,9 +15,12 @@ import { faq, type FaqItem } from "@/content/faq";
 export function FaqList() {
   const [openId, setOpenId] = useState<FaqItem["id"] | null>(faq[0].id);
   const [mountedIds, setMountedIds] = useState<FaqItem["id"][]>([faq[0].id]);
+  const [keepInitialOpen, setKeepInitialOpen] = useState(true);
   const openIdRef = useRef(openId);
-  const keepInitialOpen = useRef(true);
-  openIdRef.current = openId;
+
+  useEffect(() => {
+    openIdRef.current = openId;
+  }, [openId]);
 
   /** Abre la pregunta elegida, o la cierra si ya era la abierta. */
   function toggle(id: FaqItem["id"]) {
@@ -28,7 +31,7 @@ export function FaqList() {
   /** Quita la respuesta recién cerrada, salvo que se haya vuelto a abrir. */
   function unmount(id: FaqItem["id"]) {
     if (openIdRef.current === id) return;
-    if (id === faq[0].id) keepInitialOpen.current = false;
+    if (id === faq[0].id) setKeepInitialOpen(false);
     setMountedIds((current) => current.filter((item) => item !== id));
   }
 
@@ -62,7 +65,7 @@ export function FaqList() {
                 id={panelId}
                 testId={`faq-answer-${item.id}`}
                 open={open}
-                initiallyOpen={keepInitialOpen.current && item.id === faq[0].id}
+                initiallyOpen={keepInitialOpen && item.id === faq[0].id}
                 answer={item.answer}
                 onClosed={() => unmount(item.id)}
               />
@@ -98,7 +101,10 @@ function FaqPanel({
   const [expanded, setExpanded] = useState(initiallyOpen);
   const skipOpenAnimation = useRef(initiallyOpen);
   const onClosedRef = useRef(onClosed);
-  onClosedRef.current = onClosed;
+
+  useEffect(() => {
+    onClosedRef.current = onClosed;
+  });
 
   useEffect(() => {
     if (!open) {
@@ -106,19 +112,18 @@ function FaqPanel({
         onClosedRef.current();
         return;
       }
-      setExpanded(false);
-      return;
+      const frame = requestAnimationFrame(() => setExpanded(false));
+      return () => cancelAnimationFrame(frame);
     }
 
     if (skipOpenAnimation.current) {
       skipOpenAnimation.current = false;
-      setExpanded(true);
       return;
     }
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setExpanded(true);
-      return;
+      const frame = requestAnimationFrame(() => setExpanded(true));
+      return () => cancelAnimationFrame(frame);
     }
 
     // Dos cuadros: el primero deja la respuesta cerrada y el segundo inicia la apertura.

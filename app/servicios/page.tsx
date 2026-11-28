@@ -5,16 +5,17 @@
  * jurídicos, empresas, particulares y compañías de seguros) las arma
  * `ServiceTabs` a partir de `content/services`.
  */
-import type { Metadata } from "next";
 import { ServiceTabs } from "@/components/service-tabs";
 import { servicesIntro } from "@/content/services";
+import { pageMetadata } from "@/lib/seo";
 
 /** Título y descripción propios de esta ruta. El layout les agrega el nombre del sitio. */
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Servicios",
   description:
     "Intervenciones para estudios jurídicos, empresas, particulares y compañías de seguros.",
-};
+  path: "/servicios",
+});
 
 /** Encabezado de la página. El detalle de cada destinatario vive dentro de `ServiceTabs`. */
 export default function ServiciosPage() {

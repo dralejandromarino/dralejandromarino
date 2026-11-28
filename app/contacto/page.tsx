@@ -5,7 +5,6 @@
  * interlineado, el título del formulario y los datos de contacto. El
  * envío lo resuelve la acción de servidor de `actions.ts`.
  */
-import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { ContactForm } from "@/components/contact-form";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
@@ -16,12 +15,14 @@ import {
   evaluationModes,
 } from "@/content/modality";
 import { site, whatsappHref } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Consulte su caso",
   description:
     "Evaluaciones médicas y preinformes de factibilidad a distancia. Envíe su consulta al Dr. Alejandro Marino. Teléfono, WhatsApp y correo en Mar del Plata.",
-};
+  path: "/contacto",
+});
 
 /** Recorrido de la consulta, fichas de evaluación y formulario de contacto. */
 export default function ContactoPage() {

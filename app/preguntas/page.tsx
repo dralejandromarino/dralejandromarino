@@ -4,19 +4,20 @@
  * La columna izquierda presenta el tema y un enlace a contacto. La lista de
  * preguntas la renderiza `FaqList` con el contenido de `content/faq`.
  */
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { FaqList } from "@/components/faq-list";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { faqIntro } from "@/content/faq";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Preguntas frecuentes",
   description:
     "Dudas habituales sobre pericias de parte, documentación, plazos, reserva profesional y atención fuera de Mar del Plata.",
-};
+  path: "/preguntas",
+});
 
 /** Introducción, listado de preguntas e ilustración. */
 export default function PreguntasPage() {

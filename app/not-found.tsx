@@ -7,11 +7,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { contactCta } from "@/content/site";
+import { openGraphShared, titled } from "@/lib/seo";
 
+const title = "Página no encontrada";
+const description =
+  "La dirección no corresponde a una página de la consultoría del Dr. Alejandro Marino.";
+
+/**
+ * La ruta inexistente no declara canónica: no es una página para indexar.
+ * Next ya le agrega `noindex`. La tarjeta evita heredar la de la portada.
+ */
 export const metadata: Metadata = {
-  title: "Página no encontrada",
-  description:
-    "La dirección no corresponde a una página de la consultoría del Dr. Alejandro Marino.",
+  title,
+  description,
+  alternates: {},
+  openGraph: {
+    ...openGraphShared,
+    title: { absolute: titled(title) },
+    description,
+  },
 };
 
 /** Aviso de ruta inexistente, con regreso al inicio y a la consulta. */
