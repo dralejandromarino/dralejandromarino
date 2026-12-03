@@ -19,14 +19,6 @@ const nextConfig = {
   outputFileTracingIncludes: {
     "/contacto": ["./app/icon.png"],
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;
