@@ -19,56 +19,14 @@ import { services, servicesIntro, type Service } from "@/content/services";
 export function ServiceTabs({ children }: { children: ReactNode }) {
   const [activeId, setActiveId] = useState<Service["id"]>(services[0].id);
   const [menuOpen, setMenuOpen] = useState(false);
-  const activeIndex = Math.max(
-    0,
-    services.findIndex((service) => service.id === activeId),
-  );
-  const active = services[activeIndex];
-  const imageFirst = activeIndex % 2 === 0;
+  const active =
+    services.find((service) => service.id === activeId) ?? services[0];
 
   /** Cambia el destinatario y cierra el menú de pantallas chicas. */
   function selectService(id: Service["id"]) {
     setActiveId(id);
     setMenuOpen(false);
   }
-
-  const portrait = (
-    <div className="relative aspect-[342/390] w-full shrink-0 overflow-hidden rounded-[6px] rounded-tl-[7.25rem] bg-paper md:aspect-[527/506] md:w-[46%] md:max-w-[527px] md:rounded-tl-[180px]">
-      <Image
-        src={active.image}
-        alt={active.imageAlt}
-        fill
-        quality={90}
-        sizes="(min-width: 768px) 527px, 100vw"
-        className="object-cover"
-      />
-    </div>
-  );
-
-  const copy = (
-    <div className="min-w-0 md:flex-1">
-      <p className="text-xs font-medium tracking-[0.07em] text-copper uppercase">
-        {String(activeIndex + 1).padStart(2, "0")} - {active.kicker}
-      </p>
-      <h2 className="mt-4 font-serif text-[2rem] leading-[1.15] text-petroleum md:text-[2.5rem]">
-        {active.title}
-      </h2>
-      <div className="mt-4 h-px w-12 bg-copper" aria-hidden="true" />
-      <ol className="mt-4 flex flex-col gap-4">
-        {active.items.map((item, index) => (
-          <li
-            key={item}
-            className="flex items-center gap-3 rounded-lg border border-[#d9dfdb] bg-paper p-4"
-          >
-            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-ivory font-serif text-sm text-copper">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <span className="text-base leading-7 text-[#617278]">{item}</span>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
 
   return (
     <>
@@ -124,21 +82,92 @@ export function ServiceTabs({ children }: { children: ReactNode }) {
       </div>
       <section data-testid="services" className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         {children}
-        {/* `key` reinicia la animación cada vez que cambia el destinatario. */}
-        <div
-          key={active.id}
-          role="tabpanel"
-          data-testid={`service-panel-${active.id}`}
-          id={`panel-${active.id}`}
-          aria-labelledby={`tab-${active.id}`}
-          className="service-swap mt-10 flex flex-col gap-8 md:mt-12 md:flex-row md:items-center md:gap-16"
-        >
-          {imageFirst ? portrait : copy}
-          {imageFirst ? copy : portrait}
-        </div>
+        {/*
+          Las cuatro fichas quedan en el HTML para que buscadores e IAs lean
+          todos los servicios. Las inactivas se ocultan con `hidden`, y al
+          mostrarse de nuevo la animación `service-swap` vuelve a correr.
+        */}
+        {services.map((service, index) => (
+          <ServicePanel
+            key={service.id}
+            service={service}
+            index={index}
+            hidden={service.id !== active.id}
+          />
+        ))}
         <p className="mt-9 text-xs leading-relaxed text-[#617278]">{servicesIntro.note}</p>
       </section>
     </>
+  );
+}
+
+/**
+ * Ficha de un destinatario: foto, antetítulo, título y alcance.
+ *
+ * La foto y el texto alternan de lado según el índice. Una ficha oculta no
+ * se ve ni se anuncia, pero su texto sigue en el HTML.
+ */
+function ServicePanel({
+  service,
+  index,
+  hidden,
+}: {
+  service: Service;
+  index: number;
+  hidden: boolean;
+}) {
+  const imageFirst = index % 2 === 0;
+
+  const portrait = (
+    <div className="relative aspect-[342/390] w-full shrink-0 overflow-hidden rounded-[6px] rounded-tl-[7.25rem] bg-paper md:aspect-[527/506] md:w-[46%] md:max-w-[527px] md:rounded-tl-[180px]">
+      <Image
+        src={service.image}
+        alt={service.imageAlt}
+        fill
+        quality={90}
+        sizes="(min-width: 768px) 527px, 100vw"
+        className="object-cover"
+      />
+    </div>
+  );
+
+  const copy = (
+    <div className="min-w-0 md:flex-1">
+      <p className="text-xs font-medium tracking-[0.07em] text-copper uppercase">
+        {String(index + 1).padStart(2, "0")} - {service.kicker}
+      </p>
+      <h2 className="mt-4 font-serif text-[2rem] leading-[1.15] text-petroleum md:text-[2.5rem]">
+        {service.title}
+      </h2>
+      <div className="mt-4 h-px w-12 bg-copper" aria-hidden="true" />
+      <ol className="mt-4 flex flex-col gap-4">
+        {service.items.map((item, itemIndex) => (
+          <li
+            key={item}
+            className="flex items-center gap-3 rounded-lg border border-[#d9dfdb] bg-paper p-4"
+          >
+            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-ivory font-serif text-sm text-copper">
+              {String(itemIndex + 1).padStart(2, "0")}
+            </span>
+            <span className="text-base leading-7 text-[#617278]">{item}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+
+  return (
+    <div
+      role="tabpanel"
+      data-testid={`service-panel-${service.id}`}
+      id={`panel-${service.id}`}
+      aria-labelledby={`tab-${service.id}`}
+      hidden={hidden}
+      className="service-swap mt-10 flex flex-col gap-8 md:mt-12 md:flex-row md:items-center md:gap-16"
+    >
+      {imageFirst ? portrait : copy}
+      {imageFirst ? copy : portrait}
+    </div>
   );
 }
 

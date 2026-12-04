@@ -18,7 +18,7 @@ import { site, whatsappHref } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Consulte su caso",
+  title: "Consulta médico-legal en Mar del Plata",
   description:
     "Evaluaciones médicas y preinformes de factibilidad a distancia. Envíe su consulta al Dr. Alejandro Marino. Teléfono, WhatsApp y correo en Mar del Plata.",
   path: "/contacto",

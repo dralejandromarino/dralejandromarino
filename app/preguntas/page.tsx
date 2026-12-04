@@ -10,12 +10,13 @@ import type { CSSProperties } from "react";
 import { FaqList } from "@/components/faq-list";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { faqIntro } from "@/content/faq";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/physician-json-ld";
+import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Preguntas frecuentes",
+  title: "Preguntas sobre pericias médicas",
   description:
-    "Dudas habituales sobre pericias de parte, documentación, plazos, reserva profesional y atención fuera de Mar del Plata.",
+    "Diferencia entre pericia de parte y oficial, cuándo consultar, documentación, plazos, confidencialidad y evaluación a distancia desde fuera de Mar del Plata.",
   path: "/preguntas",
 });
 
@@ -23,6 +24,7 @@ export const metadata = pageMetadata({
 export default function PreguntasPage() {
   return (
     <RevealOnScroll>
+    <JsonLd data={faqJsonLd()} />
     <section className="mx-auto grid max-w-6xl items-start gap-12 px-5 py-16 md:grid-cols-[0.85fr_1.15fr] md:gap-10 md:py-20 lg:gap-16">
       {/* Presentación y acceso a la consulta. */}
       <div className="md:col-start-1 md:row-start-1">
