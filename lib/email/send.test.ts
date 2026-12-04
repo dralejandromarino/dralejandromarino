@@ -84,6 +84,7 @@ describe("sendConsultationEmail", () => {
 
     expect(createTransport).toHaveBeenCalledWith({
       host: "smtp.hostinger.com",
+      name: "dralejandromarino.com",
       port: 465,
       secure: true,
       auth: {

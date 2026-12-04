@@ -71,6 +71,10 @@ export async function sendConsultationEmail(input: ConsultationEmail) {
   const port = smtpPort();
   const transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST?.trim() || defaultHost,
+    // Nombre con el que se presenta ante el servidor (EHLO). Sin él, Nodemailer
+    // usa el del equipo, y si no es un dominio completo manda `[127.0.0.1]`:
+    // los filtros lo puntúan como spam.
+    name: site.origin,
     port,
     secure: port === 465,
     auth: { user, pass },
