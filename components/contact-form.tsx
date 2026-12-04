@@ -6,10 +6,11 @@
  * Corre en el navegador para mostrar el envío en curso y los errores de cada
  * campo. La validación y el correo los resuelve `sendConsultation`.
  */
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { sendConsultation } from "@/app/contacto/actions";
 import { consultationTypes } from "@/content/site";
 import {
+  botFields,
   consultationLimits,
   initialConsultationState,
 } from "@/lib/consultation";
@@ -29,6 +30,15 @@ export function ContactForm() {
     sendConsultation,
     initialConsultationState,
   );
+  const startedAtRef = useRef<HTMLInputElement>(null);
+
+  // Marca cuándo el formulario quedó listo en el navegador. Se guarda como
+  // valor por defecto para que sobreviva al reinicio del form tras un envío.
+  useEffect(() => {
+    if (startedAtRef.current) {
+      startedAtRef.current.defaultValue = String(Date.now());
+    }
+  }, []);
 
   return (
     <form
@@ -37,6 +47,21 @@ export function ContactForm() {
       className="space-y-5 rounded-2xl border border-petroleum/10 bg-paper p-6 shadow-[0_12px_32px_rgba(22,63,73,0.06)] md:p-8"
       noValidate
     >
+      {/* Filtro de bots: una persona no ve este campo ni lo alcanza con el teclado. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor={botFields.honeypot}>Sitio web</label>
+        <input
+          id={botFields.honeypot}
+          name={botFields.honeypot}
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          defaultValue=""
+        />
+      </div>
+      {/* Sin `defaultValue`: si React lo controlara, el reinicio tras un envío borraría la marca. */}
+      <input ref={startedAtRef} type="hidden" name={botFields.startedAt} />
+
       <div>
         <label htmlFor="name" className="block text-sm text-petroleum">
           Nombre y apellido

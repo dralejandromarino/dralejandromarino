@@ -3,11 +3,12 @@
 /**
  * Acción de servidor del formulario de contacto.
  *
- * Valida los campos, limita los intentos por dirección IP y, si todo es
- * válido, envía el correo. El estado que devuelve lo consume `ContactForm`.
+ * Descarta los envíos automáticos, valida los campos, limita los intentos
+ * por dirección IP y, si todo es válido, envía el correo. El estado que devuelve lo consume `ContactForm`.
  */
 
 import { consultationTypes, type ConsultationType } from "@/content/site";
+import { looksAutomated } from "@/lib/email/bot-check";
 import { clientIp } from "@/lib/email/client-ip";
 import { sendConsultationEmail } from "@/lib/email/send";
 import { toPlainText } from "@/lib/email/plain-text";
@@ -45,6 +46,10 @@ export async function sendConsultation(
   _previous: ConsultationState,
   formData: FormData,
 ): Promise<ConsultationState> {
+  // Un envío automático recibe la misma confirmación que uno real, así el bot
+  // no aprende a esquivar el filtro. No se envía nada ni se consume cupo.
+  if (looksAutomated(formData)) return sentState();
+
   const name = clean(formData.get("name"));
   const email = clean(formData.get("email"));
   const summary = clean(formData.get("summary"));
@@ -118,6 +123,11 @@ export async function sendConsultation(
     };
   }
 
+  return sentState();
+}
+
+/** Confirmación de envío. La reciben tanto una consulta real como un bot. */
+function sentState(): ConsultationState {
   return {
     status: "success",
     message: "La consulta se envió.",
