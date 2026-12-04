@@ -47,7 +47,8 @@ describe("buildConsultationHtml", () => {
       consultationType: "compania-de-seguros",
     });
 
-    expect(html).toContain("Nueva consulta de Ada Marino");
+    expect(html).toContain("Ada Marino");
+    expect(html).not.toContain("display:none");
     expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
     expect(html).toContain("Primera línea.<br>");
     expect(html).toContain("Tipo de consulta");

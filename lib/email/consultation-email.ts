@@ -26,6 +26,7 @@ export type ConsultationEmailContent = {
  * El diseño usa tablas e estilos en línea para que se vea igual en los
  * clientes de correo. `markSrc` es la dirección del isotipo; si no viene,
  * el mensaje sale sin imagen. La fila del tipo se omite cuando no hay uno.
+ * No lleva texto oculto de vista previa: los filtros de correo lo penalizan.
  */
 export function buildConsultationHtml(
   input: ConsultationEmailContent,
@@ -38,10 +39,6 @@ export function buildConsultationHtml(
   const typeLabel = consultationTypes.find(
     (item) => item.value === input.consultationType,
   )?.label;
-  // Texto que algunos clientes muestran junto al asunto, antes de abrir el mensaje.
-  const preview = escapeHtml(
-    toPlainText(`Nueva consulta de ${input.name}`).replaceAll(/\s+/g, " ").trim(),
-  );
 
   const mark = markSrc
     ? `<div style="width:48px;height:48px;margin:0 auto;border-radius:50%;overflow:hidden;line-height:0;"><img src="${escapeHtml(markSrc)}" width="48" height="48" alt="AM" style="display:block;width:48px;height:48px;border:0;border-radius:50%;outline:none;text-decoration:none;"></div>`
@@ -59,7 +56,6 @@ export function buildConsultationHtml(
   <title>${escapeHtml(site.name)}</title>
 </head>
 <body style="margin:0;padding:0;background:#f6f4ef;">
-  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">${preview}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f6f4ef;">
     <tr>
       <td align="center" style="padding:32px 16px;">
