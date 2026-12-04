@@ -1,10 +1,10 @@
 /**
- * Pruebas de la canónica, la tarjeta al compartir, la verificación y los JSON-LD.
+ * Pruebas de la canónica, la tarjeta al compartir y los JSON-LD.
  *
  * Comprueban que cada ruta conserve su título y apunte a su propia dirección,
  * y que los datos estructurados repitan lo que el sitio ya muestra.
  */
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { faq } from "@/content/faq";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
@@ -16,7 +16,6 @@ import {
   serializeJsonLd,
   servicesJsonLd,
   siteJsonLd,
-  siteVerification,
   titled,
 } from "./seo";
 
@@ -124,43 +123,5 @@ describe("faqJsonLd", () => {
         acceptedAnswer: { "@type": "Answer", text: item.answer },
       })),
     );
-  });
-});
-
-describe("siteVerification", () => {
-  const original = {
-    google: process.env.GOOGLE_SITE_VERIFICATION,
-    bing: process.env.BING_SITE_VERIFICATION,
-  };
-
-  afterEach(() => {
-    for (const [name, value] of [
-      ["GOOGLE_SITE_VERIFICATION", original.google],
-      ["BING_SITE_VERIFICATION", original.bing],
-    ] as const) {
-      if (value === undefined) delete process.env[name];
-      else process.env[name] = value;
-    }
-  });
-
-  it("no agrega etiquetas sin códigos configurados", () => {
-    delete process.env.GOOGLE_SITE_VERIFICATION;
-    process.env.BING_SITE_VERIFICATION = "   ";
-    expect(siteVerification()).toBeUndefined();
-  });
-
-  it("usa el código de Google y el de Bing como msvalidate.01", () => {
-    process.env.GOOGLE_SITE_VERIFICATION = " codigo-google ";
-    process.env.BING_SITE_VERIFICATION = "codigo-bing";
-    expect(siteVerification()).toEqual({
-      google: "codigo-google",
-      other: { "msvalidate.01": "codigo-bing" },
-    });
-  });
-
-  it("acepta solo uno de los dos códigos", () => {
-    delete process.env.BING_SITE_VERIFICATION;
-    process.env.GOOGLE_SITE_VERIFICATION = "codigo-google";
-    expect(siteVerification()).toEqual({ google: "codigo-google" });
   });
 });

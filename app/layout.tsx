@@ -14,7 +14,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WhatsappLink } from "@/components/whatsapp-link";
 import { site } from "@/content/site";
-import { openGraphShared, siteVerification } from "@/lib/seo";
+import { openGraphShared } from "@/lib/seo";
 import "./globals.css";
 
 /** Familia de los títulos. Queda disponible como la variable CSS `--font-lora`. */
@@ -51,7 +51,6 @@ export const metadata: Metadata = {
   },
   description: homeDescription,
   alternates: { canonical: "/" },
-  verification: siteVerification(),
   openGraph: {
     ...openGraphShared,
     title: { absolute: homeTitle },

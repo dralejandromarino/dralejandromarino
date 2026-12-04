@@ -85,12 +85,7 @@ CONTACT_TO_EMAIL=
 
 El formulario descarta en silencio los envíos automáticos: los que completan un campo oculto o llegan menos de tres segundos después de abrir la página. Además acepta dos consultas por IP cada diez minutos.
 
-Para verificar el sitio en Google Search Console y en Bing Webmaster Tools se pueden cargar los códigos de cada herramienta. Se leen al compilar y, sin ellos, no se agrega ninguna etiqueta.
-
-```bash
-GOOGLE_SITE_VERIFICATION=
-BING_SITE_VERIFICATION=
-```
+La propiedad en Google Search Console se verifica con un registro TXT en el DNS del dominio, en Hostinger. Ese registro tiene que quedar publicado: si se borra, Google quita la verificación.
 
 `/llms.txt` resume el sitio para asistentes de IA. Se arma en `lib/llms.ts` con los mismos textos de `content/`.
 
