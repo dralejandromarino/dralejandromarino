@@ -51,7 +51,7 @@ La dirección de marca del rediseño usa esta paleta y estas familias:
 
 ## Cómo está armado
 
-Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS 4. El contenido vive en `content/`. El formulario de contacto se envía con [Resend](https://resend.com) desde una acción de servidor.
+Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS 4. El contenido vive en `content/`. El formulario de contacto se envía por el SMTP de la casilla del dominio en Hostinger, con [Nodemailer](https://nodemailer.com), desde una acción de servidor.
 
 ```text
 app/            rutas del sitio
@@ -74,12 +74,16 @@ El sitio queda en [http://localhost:3000](http://localhost:3000).
 Para que el formulario envíe el correo hacen falta tres variables de entorno. Sin ellas, el sitio muestra un error y no confirma el envío.
 
 ```bash
-RESEND_API_KEY=
-CONTACT_FROM_EMAIL=
+SMTP_USER=
+SMTP_PASS=
 CONTACT_TO_EMAIL=
 ```
 
-`CONTACT_FROM_EMAIL` es un remitente verificado en Resend. `CONTACT_TO_EMAIL` es la casilla que recibe la consulta. No es el correo público de `content/site.ts` y no se muestra en el sitio. Esas variables no se commitean.
+`SMTP_USER` y `SMTP_PASS` son la dirección y la contraseña de una casilla del dominio creada en Hostinger. Esa casilla es también el remitente, porque el SMTP no permite enviar en nombre de otra dirección. `CONTACT_TO_EMAIL` es la casilla que recibe la consulta. No es el correo público de `content/site.ts` y no se muestra en el sitio. Esas variables no se commitean.
+
+`SMTP_HOST` y `SMTP_PORT` son opcionales. Por defecto se usan `smtp.hostinger.com` y el puerto 465 con SSL. Con 587 la conexión usa STARTTLS.
+
+El formulario descarta en silencio los envíos automáticos: los que completan un campo oculto o llegan menos de tres segundos después de abrir la página. Además acepta dos consultas por IP cada diez minutos.
 
 ```bash
 npm test

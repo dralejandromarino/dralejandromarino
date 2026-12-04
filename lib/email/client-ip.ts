@@ -17,8 +17,9 @@ const ipv6 = /^[0-9a-f:.]{2,45}$/i;
  * Elige una IP usable para identificar el intento.
  *
  * Prefiere `x-real-ip`. Si no es válida, toma el primer tramo de
- * `x-vercel-forwarded-for`. Sin ninguna de las dos, devuelve `local`: en
- * desarrollo todos los envíos comparten ese mismo cupo.
+ * `x-vercel-forwarded-for` y después el último de `x-forwarded-for`. Sin
+ * ninguna, devuelve `local`: en desarrollo todos los envíos comparten ese
+ * mismo cupo.
  */
 export async function clientIp() {
   const headerList = await headers();
@@ -30,6 +31,13 @@ export async function clientIp() {
     headerList.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() ?? "";
 
   if (isIp(vercelIp)) return vercelIp;
+
+  // Detrás de otro proxy, como el de Hostinger, vale el último tramo: lo
+  // agrega el proxy, mientras que los anteriores los puede inventar el cliente.
+  const forwardedIp =
+    headerList.get("x-forwarded-for")?.split(",").at(-1)?.trim() ?? "";
+
+  if (isIp(forwardedIp)) return forwardedIp;
 
   return "local";
 }

@@ -12,6 +12,17 @@ export const consultationLimits = {
   summary: 4000,
 } as const;
 
+/**
+ * Campos ocultos que filtran envíos automáticos.
+ *
+ * `honeypot` es un campo que una persona no ve ni completa. `startedAt`
+ * guarda, en milisegundos, cuándo el navegador mostró el formulario.
+ */
+export const botFields = {
+  honeypot: "website",
+  startedAt: "startedAt",
+} as const;
+
 /** Mensaje de un campo que no pasó la validación. Los ausentes están bien. */
 export type ConsultationFieldErrors = {
   name?: string;

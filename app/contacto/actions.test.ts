@@ -6,6 +6,7 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  botFields,
   consultationLimits,
   initialConsultationState,
 } from "@/lib/consultation";
@@ -30,9 +31,16 @@ const valid = {
   consultationType: "estudio-juridico",
 };
 
-/** Arma el `FormData` que recibiría la acción desde el formulario. */
+/**
+ * Arma el `FormData` que recibiría la acción desde el formulario.
+ *
+ * Agrega los campos ocultos como los deja una persona: el campo trampa vacío
+ * y el formulario abierto hace un minuto. Cada caso puede reemplazarlos.
+ */
 function formData(fields: Record<string, string>) {
   const data = new FormData();
+  data.set(botFields.honeypot, "");
+  data.set(botFields.startedAt, String(Date.now() - 60_000));
   for (const [key, value] of Object.entries(fields)) data.set(key, value);
   return data;
 }
@@ -54,6 +62,28 @@ describe("sendConsultation", () => {
     clientIp.mockReset();
     clientIp.mockResolvedValue(`198.51.100.${ip}`);
   });
+
+  it.each([
+    ["con el campo trampa completo", { [botFields.honeypot]: "https://spam.example" }],
+    ["enviado al instante", { [botFields.startedAt]: String(Date.now()) }],
+    ["sin marca de inicio", { [botFields.startedAt]: "" }],
+  ])(
+    "confirma sin enviar ni consumir cupo un envío automático %s",
+    async (_case, botValues) => {
+      const result = await sendConsultation(
+        initialConsultationState,
+        formData({ ...valid, ...botValues }),
+      );
+
+      expect(result).toEqual({
+        status: "success",
+        message: "La consulta se envió.",
+        fieldErrors: {},
+      });
+      expect(clientIp).not.toHaveBeenCalled();
+      expect(sendConsultationEmail).not.toHaveBeenCalled();
+    },
+  );
 
   it("pide los campos obligatorios y no llega a enviar", async () => {
     const result = await sendConsultation(
