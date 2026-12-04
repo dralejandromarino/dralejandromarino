@@ -12,7 +12,7 @@ import { profile, site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Perfil profesional",
+  title: "Perfil profesional y especialidades",
   description:
     "Dr. Daniel Alejandro Marino, matrícula provincial N.º 94.131. Médico especialista en cirugía general, medicina legal y medicina laboral. Auditor de servicios de salud.",
   path: "/perfil",

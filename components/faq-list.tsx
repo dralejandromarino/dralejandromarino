@@ -5,8 +5,9 @@
  *
  * Solo una respuesta queda abierta. La primera viene desplegada para que la
  * página no arranque con todo el contenido oculto. Abrir y cerrar usa la
- * misma curva que el resto del sitio; la respuesta sale del documento
- * cuando termina de cerrarse.
+ * misma curva que el resto del sitio. Cuando termina de cerrarse, el panel
+ * animado se reemplaza por una copia oculta de la respuesta, que mantiene el
+ * texto en el HTML.
  */
 import { useEffect, useRef, useState, type CSSProperties, type TransitionEvent } from "react";
 import { faq, type FaqItem } from "@/content/faq";
@@ -69,7 +70,13 @@ export function FaqList() {
                 answer={item.answer}
                 onClosed={() => unmount(item.id)}
               />
-            ) : null}
+            ) : (
+              // Cerrada, la respuesta queda en el HTML pero oculta: los
+              // buscadores y las IAs la leen, y la persona no la ve.
+              <div id={panelId} hidden>
+                <p>{item.answer}</p>
+              </div>
+            )}
           </div>
         );
       })}

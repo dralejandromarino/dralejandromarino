@@ -14,7 +14,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WhatsappLink } from "@/components/whatsapp-link";
 import { site } from "@/content/site";
-import { openGraphShared } from "@/lib/seo";
+import { openGraphShared, siteVerification } from "@/lib/seo";
 import "./globals.css";
 
 /** Familia de los títulos. Queda disponible como la variable CSS `--font-lora`. */
@@ -32,11 +32,11 @@ const dmSans = DM_Sans({
 });
 
 /** Título de la portada. Las demás rutas usan la plantilla y agregan su propio texto. */
-const homeTitle = `${site.name} | ${site.offerTitle}`;
+const homeTitle = `${site.name} | Pericias médicas en Mar del Plata`;
 
 /** Descripción de la portada. La tarjeta al compartir repite este mismo texto. */
 const homeDescription =
-  "Consultoría legal e informes médicos para estudios jurídicos, compañías de seguros, empresas y particulares. Mar del Plata.";
+  "Médico especialista en medicina legal y laboral. Pericias de parte, informes médicos y determinación de incapacidad en Mar del Plata y a distancia.";
 
 /**
  * Título y descripción que heredan las páginas.
@@ -51,6 +51,7 @@ export const metadata: Metadata = {
   },
   description: homeDescription,
   alternates: { canonical: "/" },
+  verification: siteVerification(),
   openGraph: {
     ...openGraphShared,
     title: { absolute: homeTitle },
