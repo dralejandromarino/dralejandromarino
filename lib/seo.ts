@@ -2,9 +2,9 @@
  * Dirección oficial, tarjeta al compartir y ficha del médico.
  *
  * Los títulos y las descripciones siguen siendo los de cada página. Acá se
- * completan la canónica, Open Graph y la verificación de los buscadores, y se
- * arman los JSON-LD con datos que el sitio ya muestra: la ficha del médico,
- * sus servicios y las preguntas frecuentes.
+ * completan la canónica y Open Graph, y se arman los JSON-LD con datos que
+ * el sitio ya muestra: la ficha del médico, sus servicios y las preguntas
+ * frecuentes.
  */
 import type { Metadata } from "next";
 import { faq } from "@/content/faq";
@@ -74,24 +74,6 @@ const areaServed = [
   { "@type": "City", name: site.city },
   { "@type": "Country", name: "Argentina" },
 ];
-
-/**
- * Códigos de verificación de Google Search Console y Bing Webmaster Tools.
- *
- * Se leen de `GOOGLE_SITE_VERIFICATION` y `BING_SITE_VERIFICATION` al
- * compilar. Sin variables, no se agrega ninguna etiqueta.
- */
-export function siteVerification(): Metadata["verification"] {
-  const google = process.env.GOOGLE_SITE_VERIFICATION?.trim();
-  const bing = process.env.BING_SITE_VERIFICATION?.trim();
-
-  if (!google && !bing) return undefined;
-
-  return {
-    ...(google ? { google } : {}),
-    ...(bing ? { other: { "msvalidate.01": bing } } : {}),
-  };
-}
 
 /** Ficha del médico. La comparten el layout y las fichas de servicio. */
 export function physicianJsonLd() {
