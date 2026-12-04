@@ -34,9 +34,6 @@ yarn-error.log*
 .env*.local
 .env
 
-# vercel
-.vercelS
-
 # IDES
 .idea
 .vscode
