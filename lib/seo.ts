@@ -9,7 +9,7 @@
 import type { Metadata } from "next";
 import { faq } from "@/content/faq";
 import { services } from "@/content/services";
-import { profile, publicPages, site } from "@/content/site";
+import { openingHours, profile, publicPages, site } from "@/content/site";
 
 /** Rutas internas. La portada declara su canónica en el layout. */
 type PagePath = Exclude<(typeof publicPages)[number]["path"], "/">;
@@ -95,9 +95,15 @@ export function physicianJsonLd() {
       "@type": "PostalAddress",
       streetAddress: site.address,
       addressLocality: site.city,
-      addressRegion: "Buenos Aires",
-      postalCode: "7600",
+      addressRegion: site.region,
+      postalCode: site.postalCode,
       addressCountry: "AR",
+    },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: openingHours.days,
+      opens: openingHours.opens,
+      closes: openingHours.closes,
     },
     areaServed,
   };

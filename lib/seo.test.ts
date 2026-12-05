@@ -63,7 +63,17 @@ describe("physicianJsonLd", () => {
       streetAddress: site.address,
       addressLocality: site.city,
       addressRegion: "Buenos Aires",
+      postalCode: "B7600FMH",
       addressCountry: "AR",
+    });
+  });
+
+  it("publica el horario de atención de lunes a viernes", () => {
+    expect(data.openingHoursSpecification).toEqual({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "13:00",
     });
   });
 

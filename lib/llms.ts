@@ -9,7 +9,7 @@
 import { faq } from "@/content/faq";
 import { consultaSteps, evaluationModes } from "@/content/modality";
 import { services } from "@/content/services";
-import { profile, site, whatsappHref } from "@/content/site";
+import { openingHours, profile, site, whatsappHref } from "@/content/site";
 
 /** Dirección absoluta de una ruta del sitio. */
 function pageUrl(path: string) {
@@ -47,7 +47,8 @@ export function buildLlmsTxt() {
     "",
     "## Contacto",
     "",
-    `- Lugar de atención: ${site.address}, ${site.city} (Policlínica Privada Gascón)`,
+    `- Lugar de atención: ${site.address}, ${site.postalCode} ${site.city}, ${site.region} (Policlínica Privada Gascón)`,
+    `- Horario: ${openingHours.label}`,
     `- Teléfono: ${site.phoneDisplay}`,
     `- WhatsApp: ${site.whatsappDisplay} (${whatsappHref()})`,
     `- Correo: ${site.email}`,

@@ -148,7 +148,7 @@ function ServicePanel({
           >
             <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-ivory font-serif text-sm text-copper">
               {String(itemIndex + 1).padStart(2, "0")}
-            </span>
+            </span>{" "}
             <span className="text-base leading-7 text-[#617278]">{item}</span>
           </li>
         ))}

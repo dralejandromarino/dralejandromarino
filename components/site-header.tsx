@@ -26,7 +26,7 @@ export function SiteHeader() {
           <Link href="/" data-testid="site-logo" className="block">
             <span className="block font-serif text-xl text-petroleum">
               {site.name}
-            </span>
+            </span>{" "}
             <span className="block text-[0.7rem] tracking-[0.14em] text-copper uppercase">
               {site.specialty}
             </span>
