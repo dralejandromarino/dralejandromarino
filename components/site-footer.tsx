@@ -2,10 +2,12 @@
  * Pie de todas las páginas.
  *
  * Repite el nombre, los enlaces, la matrícula y el lugar de atención. Nombra
- * la policlínica como sede y no enlaza a su sitio institucional.
+ * la policlínica como sede y no enlaza a su sitio institucional. Dirección,
+ * horario y teléfonos coinciden con la ficha de Google Maps: los buscadores
+ * comparan esos datos entre fuentes.
  */
 import Link from "next/link";
-import { footerNav, site } from "@/content/site";
+import { footerNav, openingHours, site, whatsappHref } from "@/content/site";
 
 /** Cierre de la página: marca, navegación, matrícula y aviso de autoría. */
 export function SiteFooter() {
@@ -32,11 +34,38 @@ export function SiteFooter() {
           </nav>
         </div>
         {/* Matrícula y sede, separadas del bloque de marca. */}
-        <div className="mt-8 flex flex-col gap-2 border-t border-paper/20 pt-6 text-sm md:flex-row md:justify-between">
+        <div className="mt-8 flex flex-col gap-4 border-t border-paper/20 pt-6 text-sm md:flex-row md:justify-between">
           <p>
             {site.fullName} · {site.license}
           </p>
-          <p>{site.placeLine}</p>
+          <address
+            data-testid="footer-address"
+            className="flex flex-col gap-1 not-italic md:text-right"
+          >
+            <span>Policlínica Privada Gascón</span>
+            <span>
+              {site.address}, {site.postalCode} {site.city}, {site.region}
+            </span>
+            <span>{openingHours.label}</span>
+            <span>
+              Tel.{" "}
+              <a
+                href={`tel:${site.phoneTel}`}
+                className="underline decoration-paper/40 underline-offset-2 transition-colors hover:text-copper"
+              >
+                {site.phoneDisplay}
+              </a>{" "}
+              · WhatsApp{" "}
+              <a
+                href={whatsappHref()}
+                className="underline decoration-paper/40 underline-offset-2 transition-colors hover:text-copper"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {site.whatsappDisplay}
+              </a>
+            </span>
+          </address>
         </div>
         {/* En el celular el crédito baja hasta el borde inferior. Desde md queda a la derecha. */}
         <div className="mt-4 flex flex-col text-sm md:flex-row md:items-baseline md:justify-between">

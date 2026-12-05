@@ -29,7 +29,7 @@ export default function HomePage() {
             className="soft-enter mt-5 font-serif text-4xl leading-[1.05] text-petroleum md:text-[3.25rem] lg:text-[3.5rem]"
             style={{ animationDelay: "70ms" }}
           >
-            <span className="block">Consultoría legal</span>
+            <span className="block">Consultoría legal</span>{" "}
             <span className="block">e informes médicos</span>
           </h1>
           <p

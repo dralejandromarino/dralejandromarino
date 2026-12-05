@@ -29,10 +29,24 @@ export const site = {
   email: "info@ppgascon.com",
   address: "Gascón 1622",
   city: "Mar del Plata",
-  placeLine: "Mar del Plata · Policlínica Privada Gascón",
+  region: "Buenos Aires",
+  postalCode: "B7600FMH",
   origin: "dralejandromarino.com",
   url: "https://dralejandromarino.com",
   offerTitle: "Consultoría legal e informes médicos",
+} as const;
+
+/**
+ * Horario de atención, igual al de la ficha de Google Maps.
+ *
+ * `label` es el texto que se muestra. `days`, `opens` y `closes` arman el
+ * horario de los datos estructurados.
+ */
+export const openingHours = {
+  label: "Lunes a viernes de 9 a 13 h",
+  days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+  opens: "09:00",
+  closes: "13:00",
 } as const;
 
 /**

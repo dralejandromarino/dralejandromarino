@@ -33,7 +33,7 @@ export default function ServiciosPage() {
               data-testid="services-title"
               className="min-w-0 font-serif text-[2rem] leading-[1.2] text-petroleum md:w-[58%] md:max-w-[41rem] md:shrink-0 md:text-[2.75rem]"
             >
-              <span className="block">Asesoramiento especializado</span>
+              <span className="block">Asesoramiento especializado</span>{" "}
               <span className="block">para cada necesidad.</span>
             </h1>
             <p className="min-w-0 max-w-xl text-base leading-relaxed text-[#617278] md:flex-1">

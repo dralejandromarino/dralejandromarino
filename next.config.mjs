@@ -40,6 +40,14 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Una sola dirección para el sitio: `www` lleva a la misma ruta sin
+      // `www`, para que los buscadores no vean dos copias de cada página.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.dralejandromarino.com" }],
+        destination: "https://dralejandromarino.com/:path*",
+        permanent: true,
+      },
       {
         source: "/modalidad",
         destination: "/contacto",
